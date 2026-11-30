@@ -1,0 +1,19 @@
+topic,label
+0,Diffusion and generative models
+1,Large language models
+2,Neural network theory
+3,Bandits and online learning
+4,Reinforcement learning
+5,Time series forecasting
+6,Matrix and tensor methods
+7,Graph learning
+8,Conformal prediction
+9,Stochastic optimisation
+10,Attention and transformers
+11,Clustering and mixture models
+12,Causal discovery
+13,Causal treatment effects
+14,Bayesian inference
+15,Differential privacy
+17,Representation learning
+19,Learning theory

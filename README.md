@@ -4,7 +4,7 @@
 
 This project collects a year of papers from arXiv's `stat.ML` category, finds the research topics in them with BERTopic, and tracks how each topic's share of papers changed month by month.
 
-**Status:** analysis complete (v1). An interactive Streamlit app is next.
+**Status:** analysis complete (v1). An interactive Streamlit app is in `app/`.
 
 ## Key findings
 
@@ -49,6 +49,8 @@ The same data as a 3-month rolling average, which makes the trends easier to see
 | `fetch_arxiv.py` | Downloads the papers from the arXiv API into `data/papers.csv` |
 | `explore.ipynb` | Exploratory analysis and text cleaning → `data/papers_clean.csv` |
 | `topics.ipynb` | Embeddings, BERTopic, tuning, topics over time, findings |
+| `prepare_app_data.py` | Writes the slim data files the app uses into `app/app_data/` |
+| `app/` | Streamlit app: overview, topic explorer, trends, paper search, method |
 | `figures/` | Charts used in this README |
 | `requirements.txt` | Python packages |
 
@@ -68,6 +70,22 @@ python fetch_arxiv.py        # takes a few minutes because of the API rate limit
 
 Then run `explore.ipynb`, followed by `topics.ipynb`. The first run of `topics.ipynb` downloads the embedding model (about 90 MB) and computes the embeddings; later runs load them from `data/`.
 
+## Streamlit app
+
+The app has five pages: an overview, a topic explorer, trends over time, paper search and a method page.
+
+`data/` is not committed, so the app reads small copies in `app/app_data/` instead. To create or refresh them after running the notebooks:
+
+```bash
+python prepare_app_data.py        # writes app/app_data/papers.csv.gz and topics.csv
+pip install -r app/requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+Short topic names come from `app/app_data/topic_labels.csv`. Topics without a label fall back to their top keywords, and `prepare_app_data.py` lists them.
+
+To deploy on Streamlit Community Cloud, point it at `app/streamlit_app.py`. It installs `app/requirements.txt`, which is much lighter than the analysis requirements.
+
 ## Limitations
 
 - **One year of data** – trends are short-term and may partly reflect seasonal patterns.
@@ -79,6 +97,5 @@ Then run `explore.ipynb`, followed by `topics.ipynb`. The first run of `topics.i
 
 ## Next steps
 
-- An interactive **Streamlit app** to browse topics, trends and papers.
 - More years of data to separate real trends from seasonal patterns.
 - A stronger embedding model, a reassignment threshold for outliers, and a formal topic-quality metric (e.g. coherence).
