@@ -82,7 +82,3 @@ Then run `explore.ipynb`, followed by `topics.ipynb`. The first run of `topics.i
 - An interactive **Streamlit app** to browse topics, trends and papers.
 - More years of data to separate real trends from seasonal patterns.
 - A stronger embedding model, a reassignment threshold for outliers, and a formal topic-quality metric (e.g. coherence).
-
-## How this was built
-
-I wrote the code and ran the analysis myself, with guidance from Claude (an AI assistant), which gave hints when I was stuck, reviewed my code and helped edit the written notes and this README.
