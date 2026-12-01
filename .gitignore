@@ -4,7 +4,9 @@
 APIKEY.txt
 
 # Downloaded data (large, and anyone can re-download it with the scripts)
-data/
+data/*
+!data/papers_with_topics.csv
+!data/topic_info_final.csv
 
 # Python and Jupyter clutter
 __pycache__/
@@ -14,3 +16,4 @@ __pycache__/
 # Models
 models/
 .streamlit/secrets.toml
+
