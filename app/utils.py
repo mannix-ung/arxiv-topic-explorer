@@ -6,6 +6,7 @@ import streamlit as st
 def load_data():
         papers = pd.read_csv("data/papers_with_topics.csv")
         topics = pd.read_csv("data/topic_info_final.csv")
+        papers = papers[papers["month"] != "2025-11"]
         return papers, topics
 
 
