@@ -7,7 +7,6 @@ st.title("Trends")
 
 # Set up monthly
 papers, topics = load_data()
-papers = papers[papers["month"] != "2025-11"]
 monthly = papers.groupby(["month", "topic_final"]).size().reset_index(name="count")
 monthly["Label"] = monthly["topic_final"].map(label_map)
 
