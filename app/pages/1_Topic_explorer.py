@@ -1,6 +1,5 @@
 import pandas as pd
 import streamlit as st
-import altair as alt
 import ast
 from utils import load_data, label_map
 
