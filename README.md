@@ -1,10 +1,11 @@
 # arXiv Topic Explorer
+**[Live app](https://mannix-arxiv-topics.streamlit.app/)**
 
 **What are statistical machine learning researchers working on, and how is it changing?**
 
 This project collects a year of papers from arXiv's `stat.ML` category, finds the research topics in them with BERTopic, and tracks how each topic's share of papers changed month by month.
 
-**Status:** analysis complete (v1). An interactive Streamlit app is next.
+**Status:** analysis complete (v1), with an interactive app. In the app you can explore each topic on its own, look at trends across the months, search for papers by title, and read a short About page on how it was built.
 
 ## Key findings
 
@@ -51,8 +52,9 @@ The same data as a 3-month rolling average, which makes the trends easier to see
 | `topics.ipynb` | Embeddings, BERTopic, tuning, topics over time, findings |
 | `figures/` | Charts used in this README |
 | `requirements.txt` | Python packages |
+| `app/` | Streamlit app (`Overview.py` plus 4 pages in `app/pages/`) and its own `requirements.txt` |
 
-The `data/` folder is not in the repo. Running the fetch script and notebooks recreates it.
+The raw `data/` files are not in the repo, except the two CSVs the app needs (`papers_with_topics.csv` and `topic_info_final.csv`). Running the fetch script and notebooks recreates the rest.
 
 ## How to run
 
@@ -68,6 +70,8 @@ python fetch_arxiv.py        # takes a few minutes because of the API rate limit
 
 Then run `explore.ipynb`, followed by `topics.ipynb`. The first run of `topics.ipynb` downloads the embedding model (about 90 MB) and computes the embeddings; later runs load them from `data/`.
 
+To run the app locally: `pip install -r app/requirements.txt`, then `streamlit run app/Overview.py`.
+
 ## Limitations
 
 - **One year of data** – trends are short-term and may partly reflect seasonal patterns.
@@ -79,6 +83,5 @@ Then run `explore.ipynb`, followed by `topics.ipynb`. The first run of `topics.i
 
 ## Next steps
 
-- An interactive **Streamlit app** to browse topics, trends and papers.
 - More years of data to separate real trends from seasonal patterns.
 - A stronger embedding model, a reassignment threshold for outliers, and a formal topic-quality metric (e.g. coherence).
